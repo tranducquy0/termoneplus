@@ -2,6 +2,7 @@
 <!--
  * Copyright (C) 2008 The Android Open Source Project
  * Copyright (C) 2025 Roumen Petrov.  All rights reserved.
+ * Copyright (C) 2026 Kyunghan Bae.  All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -53,7 +54,7 @@
     <string name="screen_preferences">화면</string>
 
     <string name="title_statusbar_preference">상단바</string>
-    <string name="summary_statusbar_preference">상단바를 숨기거나 보입니다.</string>
+    <string name="summary_statusbar_preference">상단바를 숨기거나 표시합니다.</string>
     <string name="dialog_title_statusbar_preference">상단바 설정</string>
 
     <string name="title_actionbar_preference">액션바</string>
@@ -115,7 +116,7 @@
 
     <string name="title_termtype_preference">터미널 종류</string>
     <string name="summary_termtype_preference">터미널의 종류를 선택합니다.</string>
-    <string name="dialog_title_termtype_preference">타미널 종류</string>
+    <string name="dialog_title_termtype_preference">터미널 종류</string>
 
     <string name="title_close_window_on_process_exit_preference">종료 시에 창 닫기</string>
     <string name="summary_close_window_on_process_exit_preference">터미널 프로세스가 종료되면 활성화된 창을 닫습니다.</string>
@@ -138,7 +139,7 @@
     <string name="perm_run_script">터미널 에뮬레이터에서 명령어 실행</string>
     <string name="permdesc_run_script">어플리케이션이 터미널 에뮬레이터에서 새로운 창을 열 수 있게 허용하고, 터미널 에뮬레이터의 모든 권한을 이용하여 명령을 실행할 수 있습니다. 예를 들어, SD카드나 인터넷에 액세스할 수 있습니다.</string>
 
-    <string name="email_transcript_subject">터미널 에뮬레이터로 이메일 보내기</string>
+    <string name="email_transcript_subject">Android용 터미널 에뮬레이터의 기록</string>
     <string name="email_transcript_chooser_title">이메일 보내기 :</string>
     <string name="email_transcript_no_email_activity_found">이메일을 보낼 수 있는 어플리케이션이 존재하지 않습니다.</string>
 
