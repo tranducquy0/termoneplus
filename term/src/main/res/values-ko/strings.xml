@@ -34,16 +34,24 @@
 
     <string name="enable_wakelock">WakeLock 활성화</string>
     <string name="disable_wakelock">WakeLock 해제</string>
+    <string name="ignore_battery_optimizations">앱 %1$s의 배터리 최적화를 제외하도록 허용하시겠습니까?</string>
     <string name="enable_wifilock">Wi-Fi 잠금 활성화</string>
     <string name="disable_wifilock">Wi-Fi 잠금 해제</string>
 
+    <!-- Navigation drawer -->
+    <string name="navigation_drawer_open">탐색 메뉴 열기</string>
+    <string name="navigation_drawer_close">탐색 메뉴 닫기</string>
+
+    <!-- Context menu -->
     <string name="edit_text">수정</string>
     <string name="select_text">선택</string>
     <string name="copy_all">모두 복사</string>
     <string name="paste">붙여넣기</string>
+    <string name="paste_script">스크립트 붙여넣기</string>
     <string name="send_control_key">Ctrl키 입력</string>
     <string name="send_fn_key">Fn키 입력</string>
 
+    <!-- Miscellaneous -->
     <string name="window_title">명령창 %1$d</string>
 
     <string name="service_notify_text">터미널 세션이 실행중입니다.</string>
@@ -61,6 +69,10 @@
     <string name="summary_actionbar_preference">액션바의 상태를 설정합니다.</string>
     <string name="summary_actionbar_preference_compat">액션바의 상태를 설정합니다.</string>
     <string name="dialog_title_actionbar_preference">액션바 상태</string>
+
+    <string name="title_thememode_preference">테마 모드</string>
+    <string name="summary_thememode_preference">테마 모드를 변경합니다.</string>
+    <string name="dialog_title_thememode_preference">테마 모드</string>
 
     <string name="title_orientation_preference">화면 회전</string>
     <string name="summary_orientation_preference">터미널 창의 회전 상태를 설정합니다.</string>
@@ -86,6 +98,12 @@
     <string name="title_color_preference">글자 색깔</string>
     <string name="summary_color_preference">글자 색깔을 설정합니다.</string>
     <string name="dialog_title_color_preference">글자 색깔</string>
+
+    <string name="title_fontsource_preference">글꼴 출처</string>
+    <string name="summary_fontsource_preference">글꼴 출처를 선택합니다.</string>
+    <string name="dialog_title_fontsource_preference">글꼴</string>
+    <string name="fontsource_system_label">시스템</string>
+    <string name="fontsource_buildin_label">내장</string>
 
     <string name="keyboard_preferences">키보드</string>
 
@@ -147,4 +165,25 @@
     <string name="alt_sends_esc_summary_on">Alt 키가 ESC 키를 입력합니다.</string>
     <string name="alt_sends_esc_summary_off">Alt 키는 ESC 키를 입력하지 않습니다.</string>
 
+    <string name="title_use_keyboard_shortcuts">키보드 단축키 사용</string>
+    <string name="use_keyboard_shortcuts_summary_on">Ctrl-Tab: 창 전환, Ctrl-Shift-N: 새 창, Ctrl-Shift-V: 붙여넣기.</string>
+    <string name="use_keyboard_shortcuts_summary_off">키보드 단축키가 꺼져 있습니다.</string>
+
+    <string name="script_intent_title">스크립트 선택</string>
+    <string name="script_import_error">선택한 스크립트를 읽을 수 없습니다.</string>
+    <string name="script_access_error">선택한 스크립트에 접근할 수 없습니다.</string>
+
+    <string name="help">도움말</string>
+
+    <!-- BEGIN SHORTCUT RELATED STRINGS -->
+    <!-- FileSelection activity -->
+    <string name="fsnavigator_title">파일 선택</string>
+    <string name="fsnavigator_no_external_storage">외부 저장소를 사용할 수 없습니다.</string>
+    <string name="fsnavigator_optional_enter_path">또는 여기에 경로를 입력하세요.</string>
+    <string name="fsnavigator_change_theme">테마 변경</string>
+    <!-- AddShortcut activity -->
+    <string name="addshortcut_button_find_command">명령어 찾기</string>
+    <string name="addshortcut_arguments_label">인수</string>
+    <string name="addshortcut_shortcut_label">바로가기 이름</string>
+    <!-- END SHORTCUT RELATED STRINGS -->
 </resources>
