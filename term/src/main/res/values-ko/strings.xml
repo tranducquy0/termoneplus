@@ -34,7 +34,7 @@
 
     <string name="enable_wakelock">WakeLock 활성화</string>
     <string name="disable_wakelock">WakeLock 해제</string>
-    <string name="ignore_battery_optimizations">앱 %1$s의 배터리 최적화를 제외하도록 허용하시겠습니까?</string>
+    <string name="ignore_battery_optimizations">%1$s 앱을 배터리 최적화 대상에서 제외하도록 허용하시겠습니까?</string>
     <string name="enable_wifilock">Wi-Fi 잠금 활성화</string>
     <string name="disable_wifilock">Wi-Fi 잠금 해제</string>
 
@@ -99,8 +99,8 @@
     <string name="summary_color_preference">글자 색깔을 설정합니다.</string>
     <string name="dialog_title_color_preference">글자 색깔</string>
 
-    <string name="title_fontsource_preference">글꼴 출처</string>
-    <string name="summary_fontsource_preference">글꼴 출처를 선택합니다.</string>
+    <string name="title_fontsource_preference">글꼴 선택</string>
+    <string name="summary_fontsource_preference">시스템 글꼴 또는 내장 글꼴을 선택합니다.</string>
     <string name="dialog_title_fontsource_preference">글꼴</string>
     <string name="fontsource_system_label">시스템</string>
     <string name="fontsource_buildin_label">내장</string>
