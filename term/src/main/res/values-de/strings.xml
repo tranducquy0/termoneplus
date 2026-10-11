@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
  * Copyright (C) 2008 The Android Open Source Project
- * Copyright (C) 2025 Roumen Petrov.  All rights reserved.
+ * Copyright (C) 2025-2026 Roumen Petrov.  All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -95,6 +95,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     <string name="window_title">Fenster %1$d</string>
 
     <string name="service_notify_text">Terminalsitzung wird ausgeführt</string>
+    <string name="service_timeout_text">Das System beendet lang laufende terminalsitzung</string>
 
     <string name="process_exit_message">Terminalsitzung beendet</string>
 
