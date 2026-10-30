@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022 Roumen Petrov.  All rights reserved.
+ * Copyright (C) 2022-2026 Roumen Petrov.  All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,6 +23,8 @@ import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
+import androidx.annotation.RequiresApi;
+
 
 public class SoftInputCompat {
 
@@ -41,7 +43,11 @@ public class SoftInputCompat {
             Compat3.toggle(imm);
     }
 
-    private static boolean isSoftInputVisible(View view) {
+    private static void hide(InputMethodManager imm, View view) {
+        view.post(() -> imm.hideSoftInputFromWindow(view.getWindowToken(), 0));
+    }
+
+    private static boolean isVisible(View view) {
         View root = view.getRootView();
 
         Rect r = new Rect();
@@ -56,16 +62,46 @@ public class SoftInputCompat {
     }
 
 
+    @RequiresApi(37)
+    private static class Compat37 {
+        private static void show(InputMethodManager imm, View view) {
+            imm.showSoftInput(view, 0);
+        }
+    }
+
+    @RequiresApi(33)
+    private static class Compat33 {
+        @SuppressWarnings({"deprecation", "RedundantSuppression"})
+        private static void show(InputMethodManager imm, View view) {
+            // SHOW_IMPLICIT was deprecated in API level 37.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN /*API level 37*/) {
+                Compat37.show(imm, view);
+                return;
+            }
+            imm.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT);
+        }
+    }
+
+    @RequiresApi(31)
     private static class Compat31 {
         private static void toggle(View view, InputMethodManager imm) {
-            if (isSoftInputVisible(view)) {
-                imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
-            } else {
-                if (!view.requestFocus())
-                    return;
-                // NOTE: SHOW_FORCED was deprecated in API level 33.
-                imm.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT);
+            if (isVisible(view)) {
+                hide(imm, view);
+                return;
             }
+            if (!view.requestFocus())
+                return;
+            show(imm, view);
+        }
+
+        @SuppressWarnings({"deprecation", "RedundantSuppression"})
+        private static void show(InputMethodManager imm, View view) {
+            // SHOW_FORCED flag was deprecated in API level 33.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU /*API level 33*/) {
+                Compat33.show(imm, view);
+                return;
+            }
+            imm.showSoftInput(view, InputMethodManager.SHOW_FORCED);
         }
     }
 
