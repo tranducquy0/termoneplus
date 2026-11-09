@@ -33,6 +33,11 @@ android {
                 arguments "-DAPPLICATION_ID:STRING=${applicationId}"
             }
         }
+        resourceConfigurations += [
+                "bg", "cs", "de", "en-rGB", "es", "eu", "fr", "hu", "it",
+                "iw", "ja", "ka", "ko", "nb", "nl", "pl", "pt", "pt-rPT",
+                "ro", "ru", "sk", "sr", "sv", "tr", "uk", "zh-rCN", "zh-rTW"
+        ]
     }
     lint {
         targetSdk = rootProject.ext.targetSdkVersion
@@ -100,6 +105,9 @@ android {
         jniLibs {
             useLegacyPackaging = true
         }
+    }
+    androidResources {
+        generateLocaleConfig true
     }
 }
 
