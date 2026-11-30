@@ -31,6 +31,7 @@
     <string name="send_email">Email to</string>
     <string name="special_keys">Special keys</string>
     <string name="extra_keys_description">Terminal extra keys</string>
+    <string name="extra_keys_help">Use the on-screen row below the terminal to send special keys. CTRL and ALT apply to the next key.</string>
     <string name="toggle_soft_keyboard">Toggle soft keyboard</string>
 
     <string name="reset_toast_notification">This window\'s terminal state has been reset.</string>
