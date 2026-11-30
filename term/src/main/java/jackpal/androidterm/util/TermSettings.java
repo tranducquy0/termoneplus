@@ -233,19 +233,25 @@ public class TermSettings {
     }
 
     public int getControlKeyId() {
-        return mControlKeyId;
+        return isVolumeKey(CONTROL_KEY_SCHEMES[mControlKeyId]) ? CONTROL_KEY_ID_NONE : mControlKeyId;
     }
 
     public int getFnKeyId() {
-        return mFnKeyId;
+        return isVolumeKey(FN_KEY_SCHEMES[mFnKeyId]) ? FN_KEY_ID_NONE : mFnKeyId;
     }
 
     public int getControlKeyCode() {
-        return CONTROL_KEY_SCHEMES[mControlKeyId];
+        return isVolumeKey(CONTROL_KEY_SCHEMES[mControlKeyId])
+                ? KEYCODE_NONE : CONTROL_KEY_SCHEMES[mControlKeyId];
     }
 
     public int getFnKeyCode() {
-        return FN_KEY_SCHEMES[mFnKeyId];
+        return isVolumeKey(FN_KEY_SCHEMES[mFnKeyId])
+                ? KEYCODE_NONE : FN_KEY_SCHEMES[mFnKeyId];
+    }
+
+    private static boolean isVolumeKey(int keyCode) {
+        return keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN;
     }
 
     public boolean useCookedIME() {

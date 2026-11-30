@@ -189,24 +189,6 @@
             android:title="@string/title_backaction_preference"/>
 
         <ListPreference
-            android:defaultValue="@string/pref_controlkey_default"
-            android:dialogTitle="@string/dialog_title_controlkey_preference"
-            android:entries="@array/entries_controlkey_preference"
-            android:entryValues="@array/entryvalues_controlkey_preference"
-            android:key="controlkey"
-            android:summary="@string/summary_controlkey_preference"
-            android:title="@string/title_controlkey_preference"/>
-
-        <ListPreference
-            android:defaultValue="@string/pref_fnkey_default"
-            android:dialogTitle="@string/dialog_title_fnkey_preference"
-            android:entries="@array/entries_fnkey_preference"
-            android:entryValues="@array/entryvalues_fnkey_preference"
-            android:key="fnkey"
-            android:summary="@string/summary_fnkey_preference"
-            android:title="@string/title_fnkey_preference"/>
-
-        <ListPreference
             android:defaultValue="@string/pref_ime_default"
             android:dialogTitle="@string/dialog_title_ime_preference"
             android:entries="@array/entries_ime_preference"

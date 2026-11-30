@@ -203,6 +203,7 @@ public class EmulatorView extends View implements GestureDetector.OnGestureListe
     private int mFnKeyCode;
     private boolean mIsControlKeySent = false;
     private boolean mIsFnKeySent = false;
+    private boolean mIsAltKeySent = false;
 
     private boolean mMouseTracking;
 
@@ -1488,6 +1489,11 @@ public class EmulatorView extends View implements GestureDetector.OnGestureListe
             mKeyListener.handleFnKey(false);
             invalidate();
         }
+        if (mIsAltKeySent) {
+            mIsAltKeySent = false;
+            mKeyListener.handleAltKey(false);
+            invalidate();
+        }
     }
 
     private void updateText() {
@@ -1699,6 +1705,23 @@ public class EmulatorView extends View implements GestureDetector.OnGestureListe
         mIsFnKeySent = true;
         mKeyListener.handleFnKey(true);
         invalidate();
+    }
+
+    /** Send a one-shot Alt modifier for the next terminal key. */
+    public void sendAltKey() {
+        mIsAltKeySent = true;
+        mKeyListener.handleAltKey(true);
+        invalidate();
+    }
+
+    /** Send a terminal key from the on-screen extra-keys row. */
+    public void sendSoftKey(int keyCode) {
+        long now = android.os.SystemClock.uptimeMillis();
+        KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0);
+        onKeyDown(keyCode, down);
+        KeyEvent up = new KeyEvent(now, android.os.SystemClock.uptimeMillis(),
+                KeyEvent.ACTION_UP, keyCode, 0);
+        onKeyUp(keyCode, up);
     }
 
     /**
