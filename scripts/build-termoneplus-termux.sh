@@ -61,7 +61,12 @@ setup_termux_packages() {
         rm -rf "$tools_dir" "$tools_zip"
     fi
 
+    # `yes` exits on the expected broken pipe once sdkmanager has accepted
+    # every license. Ignore that producer status while still checking the
+    # sdkmanager status (the final command in the pipeline).
+    set +o pipefail
     yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+    set -o pipefail
     "$sdkmanager" --sdk_root="$ANDROID_HOME" --install \
         "platforms;android-${SDK_VERSION}" \
         "build-tools;${BUILD_TOOLS_VERSION}"
