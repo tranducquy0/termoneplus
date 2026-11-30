@@ -12,6 +12,7 @@ SDK_PLATFORM_DIR="android-37.0"
 BUILD_TOOLS_VERSION="37.0.0"
 NDK_VERSION="23.2.8568313"
 NDK_RELEASE="r23"
+NDK_ASSET="android-ndk-r23c-aarch64-linux-android.tar.xz"
 CMDLINE_TOOLS_REVISION="13114758"
 BUILD_TOOLS_ARM64_RELEASE="35.0.2"
 
@@ -87,15 +88,14 @@ install_arm64_ndk() {
     # Google's NDK archives contain x86_64 host tools. Use the aarch64 build
     # of the same NDK revision so CMake can run natively in Termux.
     local release_json="$WORK_DIR/ndk-release.json"
-    local asset_url archive digest extract_dir ndk_root asset
+    local asset_url archive digest extract_dir ndk_root
     curl --fail --location --retry 3 \
         "https://api.github.com/repos/HomuHomu833/android-ndk-custom/releases/tags/${NDK_RELEASE}" \
         --output "$release_json"
-    asset="$(jq -r '.assets[] | select(.name | test("aarch64-linux-android.*\\.(tar\\.xz|txz)$")) | .name' "$release_json" | head -n 1)"
-    [[ -n "$asset" ]] || die "Could not find an ARM64 Android NDK asset in release ${NDK_RELEASE}."
-    asset_url="$(jq -r --arg asset "$asset" '.assets[] | select(.name == $asset) | .browser_download_url' "$release_json")"
-    digest="$(jq -r --arg asset "$asset" '.assets[] | select(.name == $asset) | .digest // empty' "$release_json")"
-    archive="$WORK_DIR/$asset"
+    asset_url="$(jq -r --arg asset "$NDK_ASSET" '.assets[] | select(.name == $asset) | .browser_download_url' "$release_json")"
+    [[ -n "$asset_url" ]] || die "Could not find $NDK_ASSET in release ${NDK_RELEASE}."
+    digest="$(jq -r --arg asset "$NDK_ASSET" '.assets[] | select(.name == $asset) | .digest // empty' "$release_json")"
+    archive="$WORK_DIR/$NDK_ASSET"
     extract_dir="$WORK_DIR/ndk-extract"
     mkdir -p "$extract_dir"
     curl --fail --location --retry 3 "$asset_url" --output "$archive"
