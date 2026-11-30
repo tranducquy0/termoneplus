@@ -7,6 +7,8 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MODE="${1:-all}"
 SDK_VERSION="37"
+SDK_PLATFORM_PACKAGE="platforms;android-37.0"
+SDK_PLATFORM_DIR="android-37.0"
 BUILD_TOOLS_VERSION="37.0.0"
 NDK_VERSION="23.2.8568313"
 NDK_RELEASE="r23"
@@ -67,8 +69,8 @@ setup_termux_packages() {
     set +o pipefail
     yes | "$sdkmanager" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
     set -o pipefail
-    "$sdkmanager" --sdk_root="$ANDROID_HOME" --install \
-        "platforms;android-${SDK_VERSION}" \
+    "$sdkmanager" --sdk_root="$ANDROID_HOME" --channel=3 --install \
+        "$SDK_PLATFORM_PACKAGE" \
         "build-tools;${BUILD_TOOLS_VERSION}"
 
     install_arm64_ndk
@@ -142,7 +144,7 @@ install_termux_build_tools() {
     done
     rm -rf "$tools_dir" "$tools_zip" "$tools_json"
 
-    [[ -f "$ANDROID_HOME/platforms/android-${SDK_VERSION}/android.jar" ]] \
+    [[ -f "$ANDROID_HOME/platforms/$SDK_PLATFORM_DIR/android.jar" ]] \
         || die "Android API ${SDK_VERSION} platform was not installed."
     [[ -x "$ANDROID_HOME/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-aarch64/bin/clang" ]] \
         || die "ARM64 NDK ${NDK_VERSION} is missing."
@@ -152,7 +154,7 @@ install_termux_build_tools() {
 }
 
 build_project() {
-    [[ -f "$ANDROID_HOME/platforms/android-${SDK_VERSION}/android.jar" ]] \
+    [[ -f "$ANDROID_HOME/platforms/$SDK_PLATFORM_DIR/android.jar" ]] \
         || die "SDK is not set up. Run '$0 setup' first."
     [[ -x "$ANDROID_HOME/ndk/$NDK_VERSION/toolchains/llvm/prebuilt/linux-aarch64/bin/clang" ]] \
         || die "ARM64 NDK is missing. Run '$0 setup' first."
