@@ -44,6 +44,8 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -257,6 +259,7 @@ public class Term extends AppCompatActivity
         mActionBar.setOnNavigationItemSelectedListener(this::onNavigationItemSelected);
 
         mViewFlipper = findViewById(R.id.view_flipper);
+        setupExtraKeys();
 
         if (!command_collected) {
             CommandCollector.collect(this, () -> {
@@ -857,6 +860,47 @@ public class Term extends AppCompatActivity
 
     private void doToggleSoftKeyboard() {
         SoftInputCompat.toggle(getCurrentEmulatorView());
+    }
+
+    private void setupExtraKeys() {
+        LinearLayout row = findViewById(R.id.extra_keys);
+        if (row == null) return;
+
+        String[] labels = {"CTRL", "ALT", "ESC", "TAB", "↑", "↓", "←", "→",
+                "HOME", "END", "PGUP", "PGDN"};
+        int[] keyCodes = {-2, -3, KeyEvent.KEYCODE_ESCAPE, KeyEvent.KEYCODE_TAB,
+                KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT,
+                KeyEvent.KEYCODE_MOVE_HOME, KeyEvent.KEYCODE_MOVE_END,
+                KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_PAGE_DOWN};
+        int spacing = (int) (getResources().getDisplayMetrics().density * 2 + 0.5f);
+
+        for (int i = 0; i < labels.length; i++) {
+            final int keyCode = keyCodes[i];
+            Button button = new Button(this);
+            button.setText(labels[i]);
+            button.setTextSize(14);
+            button.setMinWidth(0);
+            button.setPadding(spacing * 4, 0, spacing * 4, 0);
+            button.setFocusable(false);
+            button.setFocusableInTouchMode(false);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            params.setMargins(spacing, 0, spacing, 0);
+            row.addView(button, params);
+            button.setOnClickListener(v -> {
+                EmulatorView terminal = getCurrentEmulatorView();
+                if (terminal == null) return;
+                if (keyCode == -2) {
+                    terminal.sendControlKey();
+                } else if (keyCode == -3) {
+                    terminal.sendAltKey();
+                } else {
+                    terminal.sendSoftKey(keyCode);
+                }
+            });
+        }
     }
 
     private void doToggleSoftKeyboard(View view) {
