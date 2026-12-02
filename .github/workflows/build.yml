@@ -32,6 +32,14 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Install elf-cleaner
+        run: |
+          git clone --depth 1 --branch v3.0.1 https://github.com/termux/termux-elf-cleaner.git "$RUNNER_TEMP/termux-elf-cleaner"
+          cmake -S "$RUNNER_TEMP/termux-elf-cleaner" -B "$RUNNER_TEMP/termux-elf-cleaner/build" -DPACKAGE_NAME=elf-cleaner -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/termux-elf-cleaner/build" --parallel
+          install -m 755 "$RUNNER_TEMP/termux-elf-cleaner/build/elf-cleaner" "$RUNNER_TEMP/elf-cleaner"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
       - name: Build debug APKs
         run: ./gradlew assembleFullDebug assemblePlayDebug
 
