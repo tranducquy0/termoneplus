@@ -22,7 +22,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
       - name: Install Android build components
         run: sdkmanager --channel=3 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;23.2.8568313'
@@ -32,3 +34,10 @@ jobs:
 
       - name: Build debug APKs
         run: ./gradlew assembleFullDebug assemblePlayDebug
+
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: termoneplus-debug-apks
+          path: term/build/outputs/apk/*/debug/*.apk
+          if-no-files-found: error
