@@ -31,9 +31,9 @@
     <group>
 
         <item
-            android:id="@+id/nav_special_keys"
-            android:icon="@drawable/ic_vpn_key_white_24dp"
-            android:title="@string/special_keys"/>
+            android:id="@+id/nav_motd"
+            android:icon="@drawable/ic_help_outline_white_24dp"
+            android:title="@string/motd"/>
 
         <item
             android:id="@+id/nav_action_help"

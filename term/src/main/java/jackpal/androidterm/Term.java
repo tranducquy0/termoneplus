@@ -34,7 +34,6 @@ import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.GestureDetector.SimpleOnGestureListener;
 import android.view.KeyEvent;
-import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -518,8 +517,8 @@ public class Term extends AppCompatActivity
             request_choose_window.launch(new Intent(this, WindowListActivity.class));
         else if (id == R.id.nav_preferences)
             doPreferences();
-        else if (id == R.id.nav_special_keys)
-            doDocumentKeys();
+        else if (id == R.id.nav_motd)
+            doShowMotd();
         else if (id == R.id.nav_action_help)
             WrapOpenURL.launch(this, R.string.help_url);
         else if (id == R.id.nav_send_email)
@@ -821,16 +820,12 @@ public class Term extends AppCompatActivity
         session.write(paste.toString());
     }
 
-    private void doDocumentKeys() {
-        LayoutInflater inflater = getLayoutInflater();
-        View view = inflater.inflate(R.layout.dialog_special_keys, null);
-        TextView message = view.findViewById(R.id.special_keys);
-
-        AlertDialog.Builder dialog = new AlertDialog.Builder(this);
-        dialog.setView(view);
-        dialog.setTitle(R.string.special_keys);
-        message.setText(R.string.extra_keys_help);
-        dialog.show();
+    private void doShowMotd() {
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.motd)
+                .setMessage(R.string.motd_message)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void doToggleSoftKeyboard() {
