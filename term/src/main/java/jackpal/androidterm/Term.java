@@ -44,6 +44,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -66,6 +67,7 @@ import com.termoneplus.WindowListAdapter;
 import com.termoneplus.compat.SoftInputCompat;
 import com.termoneplus.remote.CommandCollector;
 import com.termoneplus.services.ServiceManager;
+import com.termoneplus.utils.AlpineInstaller;
 import com.termoneplus.utils.ConsoleStartupScript;
 import com.termoneplus.utils.SimpleClipboardManager;
 import com.termoneplus.utils.WakeLock;
@@ -519,6 +521,8 @@ public class Term extends AppCompatActivity
             doPreferences();
         else if (id == R.id.nav_motd)
             doShowMotd();
+        else if (id == R.id.nav_alpine_setup)
+            doSetupAlpine();
         else if (id == R.id.nav_action_help)
             WrapOpenURL.launch(this, R.string.help_url);
         else if (id == R.id.nav_send_email)
@@ -826,6 +830,47 @@ public class Term extends AppCompatActivity
                 .setMessage(R.string.motd_message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
+    }
+
+    private void doSetupAlpine() {
+        ProgressBar progressBar = new ProgressBar(this);
+        TextView progressMessage = new TextView(this);
+        int padding = (int) (24 * getResources().getDisplayMetrics().density);
+        progressBar.setPadding(padding, padding, padding, padding);
+        progressMessage.setText(R.string.alpine_setup_installing);
+        LinearLayout progressContent = new LinearLayout(this);
+        progressContent.setOrientation(LinearLayout.VERTICAL);
+        progressContent.addView(progressBar);
+        progressContent.addView(progressMessage);
+        AlertDialog progress = new AlertDialog.Builder(this)
+                .setTitle(R.string.alpine_setup)
+                .setView(progressContent)
+                .setCancelable(false)
+                .create();
+        progress.show();
+
+        new Thread(() -> {
+            String result;
+            int title;
+            try {
+                result = getString(R.string.alpine_setup_complete,
+                        AlpineInstaller.install(this).getAbsolutePath());
+                title = R.string.alpine_setup;
+            } catch (Exception e) {
+                result = getString(R.string.alpine_setup_failed, String.valueOf(e.getMessage()));
+                title = R.string.alpine_setup;
+            }
+            String message = result;
+            int dialogTitle = title;
+            runOnUiThread(() -> {
+                progress.dismiss();
+                new AlertDialog.Builder(this)
+                        .setTitle(dialogTitle)
+                        .setMessage(message)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            });
+        }, "Alpine setup").start();
     }
 
     private void doToggleSoftKeyboard() {

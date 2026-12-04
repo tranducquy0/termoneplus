@@ -32,6 +32,10 @@
     <string name="special_keys">Special keys</string>
     <string name="motd">MOTD</string>
     <string name="motd_message">- ADB user: su shell\n- System user: su system\n- root: su</string>
+    <string name="alpine_setup">Alpine chroot setup</string>
+    <string name="alpine_setup_installing">Downloading and extracting Alpine…</string>
+    <string name="alpine_setup_complete">Alpine minirootfs installed at:\n%1$s</string>
+    <string name="alpine_setup_failed">Alpine setup failed:\n%1$s</string>
     <string name="extra_keys_description">Terminal extra keys</string>
     <string name="extra_keys_help">Use the on-screen row below the terminal to send special keys. CTRL and ALT apply to the next key.</string>
     <string name="toggle_soft_keyboard">Toggle soft keyboard</string>
